@@ -16,12 +16,20 @@ jobs:
       - name: Verify Only MEMBERS.md Was Modified
         run: |
           CHANGED_FILES=$(git diff --name-only origin/main...HEAD)
+          
+          if [ -z "$CHANGED_FILES" ]; then
+            echo "❌ Error: No file changes detected. Please add your profile to MEMBERS.md."
+            exit 1
+          fi
+
           echo "Changed files:"
           echo "$CHANGED_FILES"
-          for file in $CHANGED_FILES; do
+
+          while IFS= read -r file; do
             if [ "$file" != "MEMBERS.md" ]; then
               echo "❌ Error: Please only edit MEMBERS.md in your first Pull Request. You modified: $file"
               exit 1
             fi
-          done
+          done <<< "$CHANGED_FILES"
+
           echo "✅ Success! Only MEMBERS.md was modified."
