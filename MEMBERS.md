@@ -27,6 +27,17 @@ Welcome to our official contributor wall! Copy the template below and paste it a
 <!-- 👇 New contributors: Paste your profile card below this line! -->
 
 
+---
+
+### 👤 Test Contributor
+- **GitHub:** [@test-user](https://github.com)
+- **Role / Focus:** Frontend Developer
+- **Tech Stack:** HTML, CSS, JavaScript
+- **Currently Learning:** Git & Open Source
+
+
+
+
 
 
 
