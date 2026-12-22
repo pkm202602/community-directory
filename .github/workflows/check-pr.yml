@@ -1,0 +1,27 @@
+name: 🛡️ Verify First PR Safety
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-files:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify Only MEMBERS.md Was Modified
+        run: |
+          CHANGED_FILES=$(git diff --name-only origin/main...HEAD)
+          echo "Changed files:"
+          echo "$CHANGED_FILES"
+          for file in $CHANGED_FILES; do
+            if [ "$file" != "MEMBERS.md" ]; then
+              echo "❌ Error: Please only edit MEMBERS.md in your first Pull Request. You modified: $file"
+              exit 1
+            fi
+          done
+          echo "✅ Success! Only MEMBERS.md was modified."
